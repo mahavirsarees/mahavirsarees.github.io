@@ -1,7 +1,7 @@
-/* Mahavir Sarees — website sales assistant (rule-based, runs fully in the browser).
-   No server, no AI API, no cookies, nothing stored about the visitor.
-   It answers store/policy questions from approved facts, qualifies the buyer,
-   and hands the enquiry to WhatsApp 9920753269 with the details pre-typed.
+/* Mahavir Sarees — website sales assistant (rule-based, runs in the browser).
+   No AI API, no cookies. It answers store/policy questions from approved facts,
+   qualifies the buyer, saves the finished enquiry to the Lead Tracker (same
+   backend as the WhatsApp bot) and hands it to WhatsApp 9920753269 pre-typed.
    It never quotes prices: rates are shared by the team on WhatsApp. */
 (function () {
   'use strict';
@@ -9,6 +9,7 @@
   window.__msChatAgent = true;
 
   var WA = '919920753269';
+  var LEAD_URL = 'https://mahavir-wa-bot.mahavirsarees-official.workers.dev/web-lead';
   var FACTS = {
     address: 'Mahavir Chowk, Bajaja Bazaar, in front of Hanuman Mandir, Rewari, Haryana 123401',
     hours: 'Mon–Sat 9:30 AM – 8:00 PM · Sunday 10:30 AM – 6:00 PM',
@@ -98,6 +99,29 @@
     var wrap = el('div', 'msc-opts'); wrap.style.display = 'block'; wrap.appendChild(a);
     log.appendChild(wrap); scrollDown();
   }
+  // Save the finished enquiry to the Lead Tracker. Fire-and-forget: the chat never waits on it.
+  function sendLead() {
+    try {
+      var body = JSON.stringify({
+        type: lead.type, product: lead.product, occasion: lead.occasion, budget: lead.budget, mode: lead.mode,
+        buyer: lead.buyer, city: lead.city, qty: lead.qty, name: lead.name, phone: lead.phone, page: location.pathname
+      });
+      fetch(LEAD_URL, { method: 'POST', mode: 'cors', keepalive: true, headers: { 'content-type': 'text/plain' }, body: body }).catch(function () {});
+    } catch (e) {}
+  }
+  // Optional WhatsApp number, so the team can message first if the visitor never taps the button.
+  function askPhone(done, retry) {
+    say(retry ? 'Ye number sahi nahi laga. 10 digit ka mobile number likhiye, ya Skip dabaiye.'
+              : 'Aapka WhatsApp number? (Optional — isse team aapko seedha photos bhej payegi)').then(function () {
+      options([{ label: 'Skip', go: done }]);
+      askText('10 digit mobile number…', function (v) {
+        var d = String(v).replace(/[^0-9]/g, '');
+        if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2);
+        if (!/^[6-9][0-9]{9}$/.test(d)) return askPhone(done, true);
+        lead.phone = d; done();
+      });
+    });
+  }
   var pendingText = null;
   function askText(placeholder, cb) { pendingText = cb; input.placeholder = placeholder; input.focus(); }
 
@@ -151,8 +175,8 @@
   }
   function askName() {
     say('Aapka naam? (Optional — skip bhi kar sakte hain)').then(function () {
-      options([{ label: 'Skip', go: retailDone }]);
-      askText('Apna naam likhiye…', function (v) { lead.name = v; retailDone(); });
+      options([{ label: 'Skip', go: function () { askPhone(retailDone); } }]);
+      askText('Apna naam likhiye…', function (v) { lead.name = v; askPhone(retailDone); });
     });
   }
   function retailDone() {
@@ -164,6 +188,7 @@
       '\nKaise lenge: ' + lead.mode +
       '\nKripya options aur price bhejiye.\n(Website chat se)';
     track('chat_qualified', { lead_type: 'retail', product: lead.product });
+    sendLead();
     var extra = lead.mode === 'Store visit' ? '\n\nStore: ' + FACTS.hours + '. ' + FACTS.quiet : '';
     say('Perfect! Aapki requirement tayyar hai 👇\nNiche button dabaiye — WhatsApp khulega aur message pehle se likha hoga. Hamari team aapko ' + esc(lead.product.toLowerCase()) + ' ke options aur price wahin bhejegi.' + extra).then(function () {
       waButton(msg, 'WhatsApp par options mangaiye', 'retail');
@@ -194,7 +219,7 @@
   function wsQty() {
     say('Ek order mein lagbhag kitne piece?').then(function () {
       options(['10 – 25', '25 – 50', '50 – 100', '100+', 'Pehle sample dekhna hai'].map(function (x) {
-        return { label: x, go: function () { lead.qty = x; wsDone(); } };
+        return { label: x, go: function () { lead.qty = x; askPhone(wsDone); } };
       }));
     });
   }
@@ -205,6 +230,7 @@
       '\nQuantity per order: ' + lead.qty +
       '\nKripya latest designs aur wholesale rates bhejiye.\n(Website chat se)';
     track('chat_qualified', { lead_type: 'wholesale', product: lead.product });
+    sendLead();
     say('Shukriya! Wholesale rates sirf WhatsApp par private share kiye jaate hain.\nNiche button dabaiye — aapki details pehle se likhi hongi, hamari team latest designs aur rates bhejegi.').then(function () {
       waButton(msg, 'WhatsApp par wholesale rates mangaiye', 'wholesale');
       setTimeout(function () { options([{ label: '↩︎ Main menu', go: function () { menu(); } }]); }, 300);
@@ -299,9 +325,10 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var v = input.value.replace(/\s+/g, ' ').trim(); if (!v) return;
-      input.value = ''; me(v);
+      input.value = '';
       var opts = log.querySelectorAll('.msc-opts'); var lastOpt = opts[opts.length - 1];
       if (lastOpt && lastOpt.querySelector('.msc-opt') && lastOpt === log.lastElementChild) lastOpt.remove();
+      me(v);
       if (pendingText) { var cb = pendingText; pendingText = null; input.placeholder = 'Kuch bhi puchiye…'; cb(v); }
       else route(v);
     });
