@@ -198,7 +198,7 @@
 
   function wholesaleStart() {
     lead = { type: 'Wholesale' };
-    say('Swagat hai! Mahavir Trading Company 15+ saal se Rewari mein saree aur lehenga ka wholesale kar rahi hai.\nAap kaun hain?').then(function () {
+    say('Swagat hai! Mahavir Sarees 2011 se Rewari mein saree aur lehenga ka wholesale karta hai.\nAap kaun hain?').then(function () {
       options(['Retail shop owner', 'Boutique', 'Online reseller', 'Kuch aur'].map(function (x) {
         return { label: x, go: function () { lead.buyer = x; wsProduct(); } };
       }));
