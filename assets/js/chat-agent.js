@@ -67,7 +67,11 @@
     try { if (typeof window.clarity === 'function') window.clarity('event', name); } catch (e) {}
   }
   function store(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
-  function waLink(text) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text); }
+  // wa.me turns emoji into "�" on some phones, so pre-typed messages are kept emoji-free.
+  function waLink(text) {
+    var clean = String(text).replace(/[\uD800-\uDFFF]/g, '').replace(/[ \t]+(\n|$)/g, '$1');
+    return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(clean);
+  }
 
   /* ---------- state ---------- */
   var lead = {};
