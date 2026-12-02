@@ -1,0 +1,37 @@
+/* Mahavir Sarees · "liquid glass" buttons + phone bottom bar (brand colours, no libraries) */
+:root{--lg-spring:cubic-bezier(.34,1.56,.64,1);--lg-gold:#d9b46a}
+
+/* ---------- every clickable button ---------- */
+.btn,.v2-btn,.ml-btn,.pz-buy,.pill,.header-call{
+  position:relative;isolation:isolate;overflow:hidden;
+  transition:transform .45s var(--lg-spring),box-shadow .35s ease,background-color .3s ease,color .3s ease;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.12),0 10px 24px -14px rgba(92,12,24,.55)}
+/* glass sheen: soft top highlight + light that follows the finger/cursor */
+.btn::before,.v2-btn::before,.ml-btn::before,.pz-buy::before,.pill::before,.header-call::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+  background:
+    radial-gradient(120px 60px at var(--mx,50%) var(--my,0%),rgba(255,255,255,.38),transparent 70%),
+    linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 46%);
+  opacity:.75;transition:opacity .3s ease}
+.btn:hover::before,.v2-btn:hover::before,.ml-btn:hover::before,.pz-buy:hover::before,.pill:hover::before,.header-call:hover::before{opacity:1}
+.btn:hover,.v2-btn:hover,.ml-btn:hover,.pz-buy:hover,.pill:hover,.header-call:hover{transform:translateY(-2px) scale(1.02)}
+.btn:active,.v2-btn:active,.ml-btn:active,.pz-buy:active,.pill:active,.header-call:active,.lg-press{transform:scale(.95)!important;transition-duration:.12s}
+/* outline / see-through buttons become frosted glass */
+.btn-light,.btn-outline-light,.btn.glass,.v2-btn--line,.ml-btn--ghost{backdrop-filter:blur(10px) saturate(1.4);-webkit-backdrop-filter:blur(10px) saturate(1.4)}
+
+/* ---------- phone bottom bar with sliding glass bubble ---------- */
+@media (max-width:860px){
+  .mobile-bar{position:fixed;overflow:visible}
+  .mobile-bar a{position:relative;z-index:2;transition:color .3s ease,transform .45s var(--lg-spring)}
+  .mobile-bar a svg{transition:transform .45s var(--lg-spring),filter .3s ease}
+  .mobile-bar a.on{color:#fff}
+  .mobile-bar a.on svg{transform:translateY(-2px) scale(1.12);filter:drop-shadow(0 0 6px rgba(217,180,106,.85))}
+  .mobile-bar a:active{transform:scale(.92)}
+  .lg-bubble{position:absolute;z-index:1;top:5px;bottom:calc(5px + env(safe-area-inset-bottom));left:0;width:0;border-radius:18px;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.06) 55%,rgba(217,180,106,.18));
+    box-shadow:inset 0 0 0 1px rgba(217,180,106,.55),inset 0 1.5px 1px rgba(255,255,255,.55),inset 0 -2px 6px rgba(217,180,106,.25),0 8px 18px -8px rgba(0,0,0,.55);
+    backdrop-filter:blur(6px) saturate(1.6);-webkit-backdrop-filter:blur(6px) saturate(1.6);will-change:transform,width}
+}
+@media (prefers-reduced-motion:reduce){
+  .btn,.v2-btn,.ml-btn,.pz-buy,.pill,.header-call,.mobile-bar a,.mobile-bar a svg{transition:none!important}
+}
