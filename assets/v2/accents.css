@@ -1,0 +1,22 @@
+/* Mahavir Sarees · two accent colours (approved 2 Dec 2026). Max ~10% of any page.
+   Peacock Teal = opposite of maroon. Rani Pink = shaadi highlight. */
+:root{--teal:#0F6E6E;--teal-l:#5FB3AE;--rani:#C2185B;--rani-l:#F48FB1}
+/* New arrival badges */
+.pbadge{background:var(--teal)!important;color:#F7F0E5!important;box-shadow:0 4px 12px -6px rgba(15,110,110,.8)}
+/* menu underline on hover */
+.nav a::after{background:linear-gradient(90deg,var(--teal),var(--teal-l))}
+.nav a:hover{color:var(--teal)}
+/* "Shaadi Edit 2026" highlights on light backgrounds */
+.v2-col-head .v2-eyebrow{color:var(--rani)}
+.v2-col-head h2 em{color:var(--rani)!important}
+/* collection cards: small label in light teal/pink */
+.v2-card .k{color:var(--teal-l)}
+.v2-card.light .k{color:var(--rani)}
+/* trust strip: thin teal line on top */
+.v2-trust{border-top:3px solid var(--teal)}
+/* section eyebrows (New arrivals, Visit us, FAQ...) */
+.kick{color:var(--teal)}
+/* keyboard focus ring */
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--teal)!important;outline-offset:3px}
+/* FAQ open marker */
+.faq-item[open] summary h3{color:var(--teal)}
