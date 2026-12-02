@@ -35,3 +35,25 @@
 @media (prefers-reduced-motion:reduce){
   .btn,.v2-btn,.ml-btn,.pz-buy,.pill,.header-call,.mobile-bar a,.mobile-bar a svg{transition:none!important}
 }
+
+/* ===== Header v3 (3 Dec 2026): maroon top bar + template-style menu ===== */
+@font-face{font-family:"Inter Tight";src:url(/assets/fonts/inter-tight-600.woff2) format("woff2");font-weight:600;font-display:swap}
+.tbar{background:#7A1020;color:#F7F0E5;font:600 11px/1 "Inter Tight",Poppins,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;position:relative;z-index:51}
+.tbar-in{width:min(1240px,100% - 40px);margin-inline:auto;height:34px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.tbar p{margin:0;white-space:nowrap}
+.tbar nav{display:flex;align-items:center;gap:0}
+.tbar nav a{color:#F7F0E5;text-decoration:none;padding:0 14px;border-left:1px solid rgba(247,240,229,.35);opacity:.92;transition:opacity .2s}
+.tbar nav a:first-child{border-left:0}
+.tbar nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
+.site-header .nav a{font:600 12.5px/1 "Inter Tight",Poppins,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+@media (min-width:861px){
+  .site-header .nav{flex:1;justify-content:center;gap:30px}
+  .site-header .brand{margin-right:0}
+}
+@media (max-width:860px){
+  .tbar-in{justify-content:center;height:30px}
+  .tbar nav{display:none}
+  .tbar p{font-size:10px;letter-spacing:.12em}
+  .site-header .nav{position:absolute;inset:100% 0 auto 0}
+  .site-header .nav a{font-size:14px;padding:16px 4px}
+}

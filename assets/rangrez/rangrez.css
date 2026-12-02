@@ -144,3 +144,5 @@
   .rz-cap div{position:relative;opacity:1;transform:none;margin-bottom:18px}
   .rz-js [data-rz]{opacity:1;transform:none}
 }
+.rz-price{font:600 26px/1 var(--sans);color:var(--m);margin:22px 0 0;letter-spacing:-.01em}
+.rz-price small{font:500 13px/1 var(--sans);color:var(--gr);letter-spacing:.04em;margin-left:8px}
