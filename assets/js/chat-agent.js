@@ -113,15 +113,18 @@
       fetch(LEAD_URL, { method: 'POST', mode: 'cors', keepalive: true, headers: { 'content-type': 'text/plain' }, body: body }).catch(function () {});
     } catch (e) {}
   }
-  // Optional WhatsApp number, so the team can message first if the visitor never taps the button.
+  // Required WhatsApp number, so every website enquiry reaches the Lead Tracker with a way to contact
+  // the visitor, even if they never tap the WhatsApp button.
   function askPhone(done, retry) {
-    say(retry ? 'Ye number sahi nahi laga. 10 digit ka mobile number likhiye, ya Skip dabaiye.'
-              : 'Aapka WhatsApp number? (Optional — isse team aapko seedha photos bhej payegi)').then(function () {
-      options([{ label: 'Skip', go: done }]);
+    say(retry ? 'Ye number sahi nahi laga. Apna 10 digit ka mobile number likhiye (jaise 98xxxxxx10).'
+              : 'Aapka WhatsApp number likhiye 📱\nIsi number par hamari team aapko photos aur price bhejegi.').then(function () {
+      input.setAttribute('inputmode', 'tel');
       askText('10 digit mobile number…', function (v) {
         var d = String(v).replace(/[^0-9]/g, '');
         if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2);
+        if (d.length === 11 && d.charAt(0) === '0') d = d.slice(1);
         if (!/^[6-9][0-9]{9}$/.test(d)) return askPhone(done, true);
+        input.removeAttribute('inputmode');
         lead.phone = d; done();
       });
     });
