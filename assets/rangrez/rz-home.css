@@ -2,7 +2,7 @@
 @font-face{font-family:"Inter Tight";src:url(/assets/fonts/inter-tight-500.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"Inter Tight";src:url(/assets/fonts/inter-tight-600.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"Inter Tight";src:url(/assets/fonts/inter-tight-800.woff2) format("woff2");font-weight:800;font-display:swap}
-.rzh{--m:#7A1020;--g:#B8862D;--iv:#F7F0E5;--ch:#1A1A1A;--teal:#0F6E6E;--sans:"Inter Tight",Poppins,system-ui,sans-serif;position:relative;z-index:1;background:var(--iv);overflow:hidden}
+.rzh{--m:#7A1020;--g:#B8862D;--iv:#F7F0E5;--ch:#1A1A1A;--teal:#1686A8;--sans:"Inter Tight",Poppins,system-ui,sans-serif;position:relative;z-index:1;background:var(--iv);overflow:hidden}
 .rzh-in{position:relative;width:min(1320px,100% - 48px);margin-inline:auto;min-height:min(860px,calc(100svh - 70px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:40px;padding:40px 0 0}
 .rzh-copy{position:relative;z-index:3;padding-bottom:40px}
 .rzh-tag{font:600 13px/1 var(--sans);letter-spacing:.32em;color:var(--g);margin:0;text-transform:uppercase}
