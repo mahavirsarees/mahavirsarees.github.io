@@ -1,5 +1,5 @@
 (() => {
-  const WA = "https://wa.me/919920753269?text=Hi%20Mahavir%20Sarees%2C%20I%20want%20Rivaz%20saree%20(%E2%82%B92150)";
+  const WA = "https://wa.me/918168999494?text=Hi%20Mahavir%20Sarees%2C%20I%20want%20Rivaz%20saree%20(%E2%82%B92150)";
   const PIN = '<svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>';
   const EXP = '<svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
   const ENVS = ["Bridal Studio", "Haveli at Dusk", "Mirror Trial Room"];
@@ -21,9 +21,9 @@
       loc: "AI styled · for styling ideas",
       facts: ["AI styled image, for styling ideas only", "See the real saree in the other photos or at our store"] },
     { img: "img/p1.webp", pos: "50% 62%", env: 2, kicker: "Order now", title: "<em>₹2,150</em> · Order", plain: "₹2,150 · Order", sub: "Shipping included",
-      desc: "₹2,150 · Shipping included. Order on WhatsApp 99207 53269 or visit our store in Rewari.",
+      desc: "₹2,150 · Shipping included. Order on WhatsApp 81689 99494 or visit our store in Rewari.",
       loc: "Mahavir Chowk, Bajaja Bazaar, Rewari",
-      facts: ["₹2,150 · Shipping included", "WhatsApp: 99207 53269", "Mahavir Chowk, Bajaja Bazaar, Rewari (Hanuman Mandir ke saamne)"] }
+      facts: ["₹2,150 · Shipping included", "WhatsApp: 81689 99494", "Mahavir Chowk, Bajaja Bazaar, Rewari (Hanuman Mandir ke saamne)"] }
   ];
   const N = CARDS.length;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;

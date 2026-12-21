@@ -1,14 +1,14 @@
 /* Mahavir Sarees — website sales assistant (rule-based, runs in the browser).
    No AI API, no cookies. It answers store/policy questions from approved facts,
    qualifies the buyer, saves the finished enquiry to the Lead Tracker (same
-   backend as the WhatsApp bot) and hands it to WhatsApp 9920753269 pre-typed.
+   backend as the WhatsApp bot) and hands it to WhatsApp 8168999494 pre-typed.
    It never quotes prices: rates are shared by the team on WhatsApp. */
 (function () {
   'use strict';
   if (window.__msChatAgent) return;
   window.__msChatAgent = true;
 
-  var WA = '919920753269';
+  var WA = '918168999494';
   var LEAD_URL = 'https://mahavir-wa-bot.mahavirsarees-official.workers.dev/web-lead';
   var FACTS = {
     address: 'Mahavir Chowk, Bajaja Bazaar, in front of Hanuman Mandir, Rewari, Haryana 123401',
