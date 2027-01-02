@@ -196,6 +196,16 @@
   .ctrlbar .pr.open{display:flex}
   .ctrlbar .pr > span{display:none}
   #premHint,#bridalHint,#photoHintW,#photoHintP{display:none!important}
+
+  .item{display:grid;grid-template-columns:1fr 44px;grid-template-areas:"nm x" "rt rt";gap:8px;padding:10px;border:1px solid #e6d8bd;border-radius:14px;background:#fffdf8}
+  .item .nm{grid-area:nm}.item .rt{grid-area:rt}.item .x{grid-area:x;width:44px}
+  .fpick{position:relative}
+  .fbtn{width:100%;text-align:left;padding:13px 40px 13px 14px;font-size:17px;font-family:"Poppins",sans-serif;border:1px solid #d8c6a2;border-radius:12px;background:#fff;color:#3A0610;position:relative}
+  .fbtn::after{content:"▾";position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--g)}
+  .fbtn.empty{color:#9a8b7a}
+  .fpop{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;max-height:240px;overflow:auto;background:#fffdf8;border:1px solid var(--gl);border-radius:14px;box-shadow:0 14px 30px rgba(58,6,16,.25);padding:6px;display:grid;grid-template-columns:1fr 1fr;gap:6px;animation:rise .25s var(--ease) both}
+  .fpop button{padding:10px 8px;border-radius:10px;border:1px solid #eadcc2;background:#fff;font-size:15px;color:#3A0610;font-family:"Poppins",sans-serif}
+  .fpop button.on{background:linear-gradient(180deg,#D9B05E,#B8862D);border-color:#F0D79A;color:#3A0610;font-weight:600}
 </style>
 </head>
 <body>
@@ -276,7 +286,7 @@
     <section id="gList" class="hide">
       <div class="ctrlbar">
         <button type="button" class="switch" id="gBlock" onclick="toggleBlock()"><span class="knob"></span><b>Block</b></button>
-        <button type="button" class="prbtn" id="gPrBtn" onclick="togglePr('gPr')">PR 16% ▾</button>
+        <button type="button" class="prbtn" id="gPrBtn" onclick="togglePr('gPr')">PR ▾</button>
         <div class="pr" id="gPr">
           <span>PR</span>
           <button type="button" data-p="16">16%</button>
@@ -416,7 +426,7 @@
   <section id="secList" class="hide">
     <div class="ctrlbar">
       <button type="button" class="switch" id="sBlock" onclick="toggleBlock('s')"><span class="knob"></span><b>Block</b></button>
-      <button type="button" class="prbtn" id="sPrBtn" onclick="togglePr('sPr')">PR 80% ▾</button>
+      <button type="button" class="prbtn" id="sPrBtn" onclick="togglePr('sPr')">PR ▾</button>
       <div class="pr" id="sPr"><span>PR</span></div>
     </div>
     <div class="seg small">
@@ -479,6 +489,7 @@ window.onload = function () {
     var first = document.createElement('option'); first.value = ''; first.textContent = 'Chuniye'; sel.appendChild(first);
     c.fabrics.forEach(function (f) { var o = document.createElement('option'); o.value = f; o.textContent = f; sel.appendChild(o); });
     sel.onchange = function () { $('fabricOther').classList.toggle('hide', sel.value !== 'Other'); drawPreview(); };
+    buildFabricPicker();
   }).catch(showErr);
 };
 
@@ -742,7 +753,7 @@ function showDone(r) {
 
 function resetForm() {
   ['designName', 'supplier', 'colours', 'colourCount', 'purchase', 'rate', 'notes', 'fabricOther'].forEach(function (id) { $(id).value = ''; });
-  $('fabric').value = ''; $('fabricOther').classList.add('hide');
+  $('fabric').value = ''; $('fabricOther').classList.add('hide'); paintFabric();
   $('photos').value = ''; $('thumbs').innerHTML = ''; $('preview').style.display = 'none';
   state.files = []; state.pending = null;
   state.product = ''; state.category = ''; markOn('prodBox', ''); $('catBox').innerHTML = ''; $('catWrap').classList.add('hide'); $('bridalHint').classList.add('hide');
@@ -1083,7 +1094,7 @@ function gAddItem(focus) {
   var wrap = document.createElement('div'); wrap.className = 'item';
   var nm = document.createElement('input'); nm.className = 'nm'; nm.placeholder = 'Product ka naam'; nm.autocapitalize = 'words';
   var rtW = document.createElement('div'); rtW.className = 'rt';
-  var rt = document.createElement('input'); rt.type = 'number'; rt.inputMode = 'numeric'; rt.placeholder = 'Purchase ₹';
+  var rt = document.createElement('input'); rt.type = 'number'; rt.inputMode = 'numeric'; rt.placeholder = 'Purchase rate ₹';
   var hint = document.createElement('small');
   rt.addEventListener('input', function () { hint.textContent = rt.value ? 'Selling ₹' + gSellOf(rt.value).toLocaleString('en-IN') + '' : ''; });
   rt.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); gAddItem(true); } });
@@ -1160,7 +1171,7 @@ function prPaint() {
     if (p === 'x') b.textContent = std ? 'Other' : GD.pct + '%';
   });
   $('gBlock').classList.toggle('on', GD.block);
-  $('gPrBtn').textContent = 'PR ' + GD.pct + '% ▾';
+  $('gPrBtn').textContent = 'PR ▾';
 }
 function setPct(p) {
   p = parseFloat(p); if (isNaN(p) || p < 0) return;
@@ -1211,7 +1222,7 @@ function sPaint() {
     if (p === 'x') b.textContent = std ? 'Other' : SR.pct + '%';
   });
   $('sBlock').classList.toggle('on', SR.block);
-  $('sPrBtn').textContent = 'PR ' + SR.pct + '% ▾';
+  $('sPrBtn').textContent = 'PR ▾';
 }
 function setSPct(p) {
   p = parseFloat(p); if (isNaN(p) || p < 0) return;
@@ -1322,6 +1333,35 @@ function prefetch() {
     if (!LIST.rows.length) call('listProducts', pin(), 'All', SR.pct, '').then(function (rows) { LIST.rows = rows || []; fillNames(); }).catch(function () {});
     if (!GD.loaded) gLoad(true);
   }, 50);
+}
+
+/* ---------- small fabric picker ---------- */
+function buildFabricPicker() {
+  var sel = $('fabric'); if (!sel) return;
+  var wrap = $('fpick');
+  if (!wrap) {
+    wrap = document.createElement('div'); wrap.id = 'fpick'; wrap.className = 'fpick';
+    sel.parentNode.insertBefore(wrap, sel); wrap.appendChild(sel); sel.style.display = 'none';
+    var btn = document.createElement('button'); btn.type = 'button'; btn.id = 'fabricBtn'; btn.className = 'fbtn empty';
+    var pop = document.createElement('div'); pop.id = 'fabricPop'; pop.className = 'fpop hide';
+    wrap.appendChild(btn); wrap.appendChild(pop);
+    btn.onclick = function (e) { e.stopPropagation(); pop.classList.toggle('hide'); };
+    document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) pop.classList.add('hide'); });
+  }
+  var pop2 = $('fabricPop'); pop2.innerHTML = '';
+  Array.prototype.forEach.call(sel.options, function (o) {
+    if (!o.value) return;
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = o.textContent;
+    b.onclick = function () { sel.value = o.value; if (sel.onchange) sel.onchange(); paintFabric(); pop2.classList.add('hide'); };
+    pop2.appendChild(b);
+  });
+  paintFabric();
+}
+function paintFabric() {
+  var sel = $('fabric'), btn = $('fabricBtn'); if (!btn) return;
+  btn.textContent = sel.value ? sel.options[sel.selectedIndex].textContent : 'Chuniye';
+  btn.classList.toggle('empty', !sel.value);
+  Array.prototype.forEach.call($('fabricPop').children, function (b) { b.classList.toggle('on', b.textContent === btn.textContent); });
 }
 </script>
 </body>
