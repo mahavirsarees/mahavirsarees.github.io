@@ -82,7 +82,7 @@
   <section id="secNew">
     <div id="pinBox" class="hide">
       <label>PIN <span>(ek baar daalna hai)</span></label>
-      <input id="pin" type="password" inputmode="numeric" autocomplete="off">
+      <input id="pin" type="password" inputmode="numeric" autocomplete="off" oninput="savePin(this.value)">
     </div>
     <label>Aapka naam <span>(optional)</span></label>
     <input id="staff" placeholder="Jaise: Priya">
@@ -170,6 +170,13 @@
     <div id="vTip" class="vtip hide"></div>
     <div id="sugg" class="sugg hide"></div>
     <div id="supHead" class="hide"></div>
+    <div id="listPin" class="hide" style="margin-top:12px">
+      <label for="pin2" style="font-weight:600">PIN daaliye (ek baar)</label>
+      <div style="display:flex;gap:8px;margin-top:6px">
+        <input id="pin2" type="password" inputmode="numeric" autocomplete="off" style="flex:1;padding:14px;font-size:18px;border-radius:12px;border:2px solid #cdbb9c">
+        <button type="button" onclick="unlockList()" style="padding:0 20px;border-radius:12px;border:none;background:#731421;color:#fff;font-size:17px">Kholo</button>
+      </div>
+    </div>
     <div id="listMsg" class="msg"></div>
     <div id="list" style="margin-top:12px"></div>
   </section>
@@ -540,13 +547,20 @@ function voiceSearch() {
   } catch (e) { voiceStop(); markBlocked(); keyboardTip(); }
 }
 
+function savePin(v) { try { localStorage.setItem('ms_pin', String(v || '').trim()); } catch (e) {} }
+function unlockList() { var v = ($('pin2').value || '').trim(); if (!v) return; $('pin').value = v; savePin(v); $('pin2').value = ''; loadList(); }
 function loadList() {
   var lm = $('listMsg'); lm.className = 'msg info'; lm.textContent = 'Load ho raha hai...';
   call('listProducts', pin(), 'All').then(function (rows) {
+    $('listPin').classList.add('hide');
     LIST.rows = rows || [];
     lm.className = 'msg'; lm.textContent = '';
     render();
-  }).catch(function (e) { lm.className = 'msg err'; lm.textContent = e.message || e; });
+  }).catch(function (e) {
+    var msg = String((e && e.message) || e);
+    if (/PIN/.test(msg)) $('listPin').classList.remove('hide');
+    lm.className = 'msg err'; lm.textContent = msg;
+  });
 }
 
 function setView(v) {
