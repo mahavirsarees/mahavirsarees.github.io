@@ -308,7 +308,7 @@ function loadImg(file) {
 }
 
 /** Resize to max 2000px long side; stamp the wholesale label when asked. */
-function render(file, label) {
+function renderPhoto(file, label) {
   return loadImg(file).then(function (im) {
     var max = 2000, w = im.naturalWidth, h = im.naturalHeight;
     var k = Math.min(1, max / Math.max(w, h));
@@ -362,7 +362,7 @@ function drawPreview() {
   previewTimer = setTimeout(function () {
     var p = $('preview');
     if (state.seg !== 'Wholesale' || !state.files.length) { p.style.display = 'none'; return; }
-    render(state.files[0], labelFor('')).then(function (d) { p.src = d; p.style.display = 'block'; });
+    renderPhoto(state.files[0], labelFor('')).then(function (d) { p.src = d; p.style.display = 'block'; });
   }, 400);
 }
 
@@ -427,7 +427,7 @@ function save() {
       chain = chain.then(function () {
         if (r.done[j.key]) return;
         info('Photo upload ho rahi hai ' + (i + 1) + ' / ' + jobs.length + '...');
-        return render(j.file, j.label).then(function (dataUrl) {
+        return renderPhoto(j.file, j.label).then(function (dataUrl) {
           return call('uploadPhoto', pin(), r.code, r.photoFolderId, j.name, dataUrl.split(',')[1]);
         }).then(function (up) { r.done[j.key] = true; if (j.main) r.mainUrl = up.url; });
       });
